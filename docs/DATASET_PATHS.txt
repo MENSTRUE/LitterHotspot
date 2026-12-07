@@ -1,0 +1,8 @@
+﻿PROJECT=D:\porto\100 day\day 50
+DATASET_STORAGE=D:\porto\100 day\Environment_Datasets\Day50_LitterHotspot
+DATASET_STATUS=NOT_VERIFIED
+
+D:\porto\100 day\Environment_Datasets\Day50_LitterHotspot\Day50_Kaggle_Dataset.zip
+D:\porto\100 day\Environment_Datasets\Day50_LitterHotspot\field_survey_gps_TEMPLATE.csv
+D:\porto\100 day\Environment_Datasets\Day50_LitterHotspot\field_survey_SYNTHETIC_DEMO.csv
+D:\porto\100 day\Environment_Datasets\Day50_LitterHotspot\TACO.zip
