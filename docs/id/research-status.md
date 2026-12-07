@@ -1,59 +1,7 @@
-# LitterHotspot — Status Penelitian
+# Status penelitian — LitterHotspot (ringkasan terkini)
 
-## Masalah dan ruang lingkup
-Day 50 dari 100 Days of Projects meneliti deteksi objek sampah
-satu kelas menggunakan dataset TACO dan model YOLO.
+> Diperbarui setelah audit dokumentasi 2026-12-07. Untuk laporan lengkap, gunakan [evaluation](evaluation.md), [experiments](experiments.md) dan [model card](model_card.md). Catatan awal yang mengatakan model belum dilatih sudah tidak berlaku untuk V9.2.
 
-## Dataset dan provenance
-Data penelitian berisi 1.500 citra TACO dan 4.784 anotasi objek
-dari 60 kategori sumber yang dipetakan ke satu kelas: litter.
-Taksonomi anotasi asli harus dipertahankan dalam dokumen audit.
+Notebook V9.2 yang **telah dieksekusi** mencatat TACO 1.500 image / 4.784 anotasi (60 kategori sumber → `0:litter`), EXIF non-default 575, raw mismatch 560 → 0 setelah transpose, 4.777 bbox valid + 7 minor-clipped, frozen train/val/test **1050/225/225**. Validation champion **0.34440069546001484 mAP50–95 pada 225 gambar, evaluasi 960px**. Itu bukan hasil test. Test V6/V7 pernah diekspos sebelumnya; final V9.2 blind test **belum terverifikasi**.
 
-## Pemeriksaan orientasi dan anotasi
-Preprocessing V8.2 memperbaiki ketidaksesuaian orientasi EXIF.
-Audit mencatat 4.777 bounding box valid, tujuh clipping minor,
-dan nol mismatch orientasi yang belum diselesaikan.
-
-## Split tetap
-Train: 1.050 gambar
-Validation: 225 gambar
-Test: 225 gambar
-
-Split tidak boleh diubah setelah eksperimen dilakukan.
-
-## Riwayat eksperimen
-- V8.2: baseline pembanding sebelumnya.
-- V9.1: optimizer=auto mengubah pengaturan optimizer yang dimaksud.
-- V9.2: AdamW dengan learning rate terkontrol, dipilih berdasarkan
-  hasil validasi.
-- V10: eksperimen perbandingan inferensi SAHI; belum merupakan
-  benchmark lengkap yang terverifikasi.
-
-V9.2 mencatat validation COCO mAP50-95 sekitar 0,3444.
-Angka ini BUKAN hasil held-out test.
-
-## Batasan klaim
-Metrik final held-out test belum dibuktikan pada dokumen ini.
-Jangan mengklaim precision, recall, mAP test, atau FPS tanpa hasil
-eksekusi serta protokol pengujian yang jelas.
-
-## Artefak model
-Pertahankan arsip Kaggle V8.2 dan V9.2.
-Audit isi, asal, dan hash checkpoint sebelum digunakan.
-Validasi kesetaraan ONNX perlu inferensi nyata.
-
-## Status aplikasi
-Fondasi API lokal dan antarmuka dapat disediakan di repository.
-Deployment dan kesiapan produksi belum diverifikasi.
-
-## Keterbatasan
-Objek kecil, perbedaan sudut pandang, konsistensi anotasi,
-pergeseran domain, dan pemilihan threshold dapat memengaruhi
-performa. Dataset TACO tidak otomatis membuktikan performa drone.
-
-## Langkah verifikasi
-1. Inventarisasi arsip eksperimen V8.2 dan V9.2.
-2. Periksa provenance checkpoint dan preprocessing.
-3. Uji inferensi API dengan checkpoint asli.
-4. Uji integrasi antarmuka dan API.
-5. Jalankan held-out evaluation dengan protokol tetap.
+Dua model V8.2 dan V9.2 tersedia menurut log lokal, tidak ada binary di Git. [Unduh kembali model dari artefak Kaggle](model_registry.md) lalu verifikasi SHA-256. Aplikasi React/FastAPI V0.2 telah didemonstrasikan melalui satu foto asli (7 deteksi, confidence rata-rata 70,8%, 2675ms), bukan benchmark accuracy/FPS. ONNX parity, lisensi tiap foto, backup kedua dan GPS hotspot nyata masih belum terverifikasi. [Sumber dataset TACO asli](dataset_provenance.md).

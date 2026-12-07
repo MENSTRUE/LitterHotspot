@@ -1,20 +1,7 @@
-# LitterHotspot V0.2 — interactive application
+# LitterHotspot V0.2 — current local application status
 
-## Status
-React/Vite frontend and FastAPI backend are implemented as source code. Device-side integration and actual V9.2 checkpoint inference are not yet verified. The UI never generates mock detection results.
+**Implemented in code:** React/Vite UI, FastAPI API, actual YOLO V9.2 lazy loading, JPEG/PNG/WebP upload checks (12 MiB/25 MP), EXIF-normalized image preview, confidence/resolution controls, bbox overlay, detection table, JSON/PNG download logic and loading/error states. [Architecture/API contract](architecture.md).
 
-## Features
-Click/drag-drop upload of JPG/PNG/WebP images (12 MB max), image preview, confidence slider 0.05–0.95, resolutions 640/960/1280, image-space bounding-box overlay, box visibility/color, detection table, measured model call latency, JSON/PNG export, loading/error states, and API/model readiness indicators.
+**Manual smoke evidence:** one user session showed 7 `litter` boxes on one local TACO photo, 70.8% mean confidence and 2675ms reported inference. This is not validation/test mAP, confidence calibration or reproducible FPS. **Unverified:** multi-browser export behavior, clean OS install, user load, production hardening, public deployment, ONNX parity.
 
-## Run
-From `backend/` create `.venv`, install `requirements.txt`, and run `python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000`.
-From `frontend/` run `npm install` then `npm run dev`. Open `http://127.0.0.1:5173`.
-
-## Model
-Default checkpoint: `models/v92/models/champion_best.pt`. Override with `LITTERHOTSPOT_MODEL_PATH`. Verify provenance and predictions before publishing accuracy claims.
-
-## API
-`GET /health`, `GET /api/v1/model`, and `POST /api/v1/predict?confidence=0.25&imgsz=960` with a multipart field `file`. XYXY coordinates use EXIF-normalized image pixel space.
-
-## Limits
-Validation mAP50–95 ~34.44% is not a held-out test result. Public production deployment, authentication, rate limiting, load testing, and real checkpoint inference validation are pending. Mocked API contract tests are not model accuracy evidence.
+**Run:** `& '.\scripts\Start-Backend.ps1'` and `& '.\scripts\Start-Frontend.ps1'` in separate PowerShell terminals at repo root, then open `http://127.0.0.1:5173` / `http://127.0.0.1:8000/docs`. Backend default checkpoint **`models/v92/models/champion_best.pt`**, overridable with `LITTERHOTSPOT_MODEL_PATH`; binary is not in Git. [Detailed setup](deployment.md), [Recovery](recovery.md) and [Limitations](limitations.md).
