@@ -25,3 +25,25 @@ data/
 /models/**/*.pth
 /models/**/*.onnx
 /models/**/*.safetensors
+# Day 50 development environments
+node_modules/
+**/node_modules/
+**/.venv/
+**/venv/
+.pytest_cache/
+**/.pytest_cache/
+**/__pycache__/
+.vite/
+dist/
+**/dist/
+# Local research and backups
+/reports/backups/
+*.ckpt
+# Secrets and local configuration
+.env.*
+!.env.example
+!**/.env.example
+*.log
+*.tmp
+Thumbs.db
+.DS_Store

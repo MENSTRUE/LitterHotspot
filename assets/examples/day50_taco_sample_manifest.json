@@ -1,0 +1,8 @@
+{
+  "source": "D:\\porto\\100 day\\Environment_Datasets\\Day44_RiverTrash_Detector\\_LOCAL_LABEL_INSPECTION\\single_image\\TACO\\data\\batch_2\\000035.JPG",
+  "destination": "D:\\porto\\100 day\\day 50\\assets\\examples\\day50_taco_real_sample.jpg",
+  "width": 2448,
+  "height": 3264,
+  "sha256": "8c051f7c37c58d33c61654b63d66e020ed4d697fea84a8a5fac9881eb0149d49",
+  "note": "One real image extracted from local dataset"
+}
