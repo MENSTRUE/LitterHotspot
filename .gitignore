@@ -16,3 +16,12 @@ data/
 *.7z
 *.tar
 *.gz
+
+# LitterHotspot extracted research artifacts
+/reports/experiments/v82/
+/reports/experiments/v92/
+/reports/experiments/import_audit.json
+/models/**/*.pt
+/models/**/*.pth
+/models/**/*.onnx
+/models/**/*.safetensors

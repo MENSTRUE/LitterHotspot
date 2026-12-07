@@ -1,15 +1,7 @@
-# LitterHotspot API
+# LitterHotspot FastAPI backend
 
-FastAPI foundation providing /health and /api/v1/predict.
+A modular local research API loading the actual V9.2 Ultralytics checkpoint at `models/v92/models/champion_best.pt`. The API offers `/health`, `/api/v1/model`, `/api/v1/predict`; it does not persist uploads. It enforces MIME and decoded format, upload size, image pixel limit, confidence and inference size bounds. `/health` reports file presence, not model validation. Missing or broken model returns HTTP 503 rather than mock predictions. Concurrent inference is serialized in-process.
 
-Run:
-  py -3.11 -m venv .venv
-  .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-  .\.venv\Scripts\python.exe -m uvicorn app.main:app --reload
+From `backend/` install requirements in a Python 3.11 virtual environment and launch with `python -m uvicorn app.main:app --reload --host 127.0.0.1 --port 8000`. `pytest tests -q` exercises health, validation, and a mocked model API contract. Perform separate real-checkpoint inference and document its actual results.
 
-Run these commands from backend/. The prediction endpoint requires
-a verified checkpoint at ../models/best.pt. Without a checkpoint,
-prediction fails explicitly with 503 rather than fake detections.
-
-This is a local research prototype; production deployment,
-benchmarking, access controls and inference validation remain pending.
+This is a local research prototype, not a public production service. Authentication, quotas, and deployment-hardening are future work.
